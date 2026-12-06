@@ -1,0 +1,17 @@
+{
+  "name": "LINGUAFLOW — Local AI Media Translation",
+  "short_name": "LINGUAFLOW",
+  "description": "Your Media. Your Language. Your Device. Local-first AI transcription, translation, and subtitle studio.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0B0D11",
+  "theme_color": "#0B0D11",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

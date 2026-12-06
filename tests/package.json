@@ -1,0 +1,25 @@
+{
+  "name": "@linguaflow/tests",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "test:unit": "vitest run unit",
+    "test:integration": "vitest run integration synchronization translation",
+    "test:perf": "vitest run performance",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@linguaflow/contracts": "*",
+    "@linguaflow/glossary-core": "*",
+    "@linguaflow/language-registry": "*",
+    "@linguaflow/model-registry": "*",
+    "@linguaflow/subtitle-core": "*",
+    "@linguaflow/translation-routing": "*"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2",
+    "vitest": "^3.1.1"
+  }
+}

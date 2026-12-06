@@ -1,0 +1,84 @@
+name: Release Web & Android APK
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag (e.g. v1.0.0)
+        required: false
+        default: v1.0.0
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install NDK & CMake
+        run: |
+          yes | sdkmanager --licenses >/dev/null 2>&1 || true
+          sdkmanager "platforms;android-35" "build-tools;35.0.0" "cmake;3.31.6" "ndk;28.2.13676358"
+
+      - name: Build & Test Web
+        env:
+          VITE_BASE_PATH: /Linguaflow/
+        run: |
+          npm ci
+          npm test
+          npm run build
+
+      - name: Build Android APK
+        working-directory: apps/android
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          ./gradlew testDebugUnitTest
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 --decode > /tmp/release.jks
+            export ANDROID_KEYSTORE_PATH=/tmp/release.jks
+            ./gradlew assembleRelease
+            cp app/build/outputs/apk/release/app-release.apk ../../linguaflow-android-signed.apk
+            rm -f /tmp/release.jks
+          else
+            ./gradlew assembleDebug
+            cp app/build/outputs/apk/debug/app-debug.apk ../../linguaflow-android-debug-unsigned-release.apk
+          fi
+
+      - name: Package Web Dist & Generate Checksums
+        run: |
+          tar -czf linguaflow-web-dist.tar.gz -C apps/web/dist .
+          sha256sum linguaflow-* > SHA256SUMS.txt
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name != 'main' && github.ref_name || inputs.tag }}
+          name: LINGUAFLOW ${{ github.ref_name != 'main' && github.ref_name || inputs.tag }}
+          files: |
+            linguaflow-*.apk
+            linguaflow-web-dist.tar.gz
+            SHA256SUMS.txt
+          generate_release_notes: true

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "profiles": {
+    "FAST": {
+      "label": "Fast",
+      "description": "Prioritizes low latency and minimal memory using tiny/bilingual quantized models.",
+      "preferredAsr": ["whisper-tiny"],
+      "preferredTranslationStrategy": "bilingual-first",
+      "maxConcurrentChunks": 1,
+      "chunkDurationSec": 20,
+      "chunkOverlapSec": 1.5,
+      "minRecommendedRamGb": 2
+    },
+    "BALANCED": {
+      "label": "Balanced (Recommended)",
+      "description": "Balances transcription accuracy, translation fluency, and browser/device RAM.",
+      "preferredAsr": ["whisper-base", "whisper-cpp-base-q5_1"],
+      "preferredTranslationStrategy": "bilingual-then-multilingual",
+      "maxConcurrentChunks": 1,
+      "chunkDurationSec": 25,
+      "chunkOverlapSec": 2,
+      "minRecommendedRamGb": 4
+    },
+    "MAX_QUALITY": {
+      "label": "Maximum Quality",
+      "description": "Selects larger ASR and broad multilingual models where RAM and hardware permit.",
+      "preferredAsr": ["whisper-small", "whisper-cpp-small-q5_1"],
+      "preferredTranslationStrategy": "quality-first",
+      "maxConcurrentChunks": 1,
+      "chunkDurationSec": 30,
+      "chunkOverlapSec": 2.5,
+      "minRecommendedRamGb": 8
+    }
+  },
+  "licensePolicy": {
+    "defaultCommercialOnly": true,
+    "allowedDefaultClasses": ["PERMISSIVE_COMMERCIAL", "ATTRIBUTION_COMMERCIAL"],
+    "requiresExplicitOptInClasses": ["NON_COMMERCIAL"],
+    "blockedClasses": ["RESTRICTED"]
+  }
+}

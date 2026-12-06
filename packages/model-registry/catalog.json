@@ -1,0 +1,830 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-06",
+  "models": [
+    {
+      "id": "silero-vad-v5",
+      "name": "Silero VAD v5 (Quantized ONNX)",
+      "version": "5.1.0",
+      "task": "vad",
+      "sourceUrl": "https://huggingface.co/onnx-community/silero-vad",
+      "repoId": "onnx-community/silero-vad",
+      "license": "MIT",
+      "licenseUrl": "https://opensource.org/licenses/MIT",
+      "licenseClass": "PERMISSIVE_COMMERCIAL",
+      "commercialAllowed": true,
+      "supportedLanguages": ["*"],
+      "requiredStorageBytes": 2243022,
+      "estimatedRamMb": 48,
+      "runtimes": ["web_onnx", "web_wasm", "android_onnx"],
+      "quantization": "INT8 / FP32 ONNX",
+      "accelerators": ["cpu", "wasm", "nnapi"],
+      "sha256": "982c96dc518784fb9d19bc7f56cc8252473b020e4f2099f32049e4ad0b3b43e7",
+      "checksumNote": "SHA-256 of onnx/model_quantized.onnx (639,335 bytes) verified against Hugging Face LFS",
+      "offlineCapable": true,
+      "profileTier": "FAST",
+      "description": "Lightweight voice activity detection model for filtering silence and splitting speech segments at 16 kHz mono.",
+      "knownLimitations": ["Requires 16 kHz or 8 kHz mono PCM input; heavy background music can lower boundary precision."],
+      "files": [
+        {
+          "relativePath": "onnx/model_quantized.onnx",
+          "url": "https://huggingface.co/onnx-community/silero-vad/resolve/main/onnx/model_quantized.onnx",
+          "sizeBytes": 639335,
+          "sha256": "982c96dc518784fb9d19bc7f56cc8252473b020e4f2099f32049e4ad0b3b43e7"
+        },
+        {
+          "relativePath": "onnx/model.onnx",
+          "url": "https://huggingface.co/onnx-community/silero-vad/resolve/main/onnx/model.onnx",
+          "sizeBytes": 2243022,
+          "sha256": "a4a068cd6cf1ea8355b84327595838ca748ec29a25bc91fc82e6c299ccdc5808"
+        }
+      ]
+    },
+    {
+      "id": "whisper-tiny",
+      "name": "Whisper Tiny (Quantized ONNX)",
+      "version": "1.0.0",
+      "task": "asr",
+      "sourceUrl": "https://huggingface.co/onnx-community/whisper-tiny",
+      "repoId": "onnx-community/whisper-tiny",
+      "license": "MIT",
+      "licenseUrl": "https://opensource.org/licenses/MIT",
+      "licenseClass": "PERMISSIVE_COMMERCIAL",
+      "commercialAllowed": true,
+      "supportedLanguages": [
+        "en","de","hi","bn","ta","te","mr","gu","kn","ml","pa","ur","sa","ar","fa","he","tr","fr","es","pt","it","nl","sv","no","da","fi","pl","uk","ru","el","ro","hu","cs","sk","hr","sr","bg","ja","ko","zh","yue","th","vi","id","ms","tl","sw"
+      ],
+      "requiredStorageBytes": 40844231,
+      "estimatedRamMb": 380,
+      "runtimes": ["web_onnx", "web_wasm", "android_onnx"],
+      "quantization": "INT8 / Q8",
+      "accelerators": ["cpu", "wasm", "webgpu", "nnapi"],
+      "sha256": "25e807a962b6349356d0ea5d0dfe530b7e5bf0e2a484aeca0359d03143faddd3",
+      "checksumNote": "Primary decoder SHA-256 verified against Hugging Face LFS; encoder + tokenizer verified per artifact entry.",
+      "offlineCapable": true,
+      "profileTier": "FAST",
+      "description": "Fastest multilingual Whisper ASR model (~41 MB ONNX quantized). Best for live speech, mobile devices, and rapid previews.",
+      "knownLimitations": [
+        "Lower accuracy on dense accents, overlapping speakers, and low-resource Indic/CJK scripts compared to Whisper Base or Small."
+      ],
+      "files": [
+        {
+          "relativePath": "onnx/encoder_model_quantized.onnx",
+          "url": "https://huggingface.co/onnx-community/whisper-tiny/resolve/main/onnx/encoder_model_quantized.onnx",
+          "sizeBytes": 10124990,
+          "sha256": "2af4a414ca47aa30f61246017e5fe82b0a8d229281d1255ba666a2a7f6b84d19"
+        },
+        {
+          "relativePath": "onnx/decoder_model_merged_quantized.onnx",
+          "url": "https://huggingface.co/onnx-community/whisper-tiny/resolve/main/onnx/decoder_model_merged_quantized.onnx",
+          "sizeBytes": 30719241,
+          "sha256": "25e807a962b6349356d0ea5d0dfe530b7e5bf0e2a484aeca0359d03143faddd3"
+        }
+      ]
+    },
+    {
+      "id": "whisper-base",
+      "name": "Whisper Base (Quantized ONNX)",
+      "version": "1.0.0",
+      "task": "asr",
+      "sourceUrl": "https://huggingface.co/onnx-community/whisper-base",
+      "repoId": "onnx-community/whisper-base",
+      "license": "Apache-2.0 / MIT (OpenAI Whisper)",
+      "licenseUrl": "https://opensource.org/licenses/MIT",
+      "licenseClass": "PERMISSIVE_COMMERCIAL",
+      "commercialAllowed": true,
+      "supportedLanguages": [
+        "en","de","hi","bn","ta","te","mr","gu","kn","ml","pa","ur","sa","ar","fa","he","tr","fr","es","pt","it","nl","sv","no","da","fi","pl","uk","ru","el","ro","hu","cs","sk","hr","sr","bg","ja","ko","zh","yue","th","vi","id","ms","tl","sw"
+      ],
+      "requiredStorageBytes": 76894629,
+      "estimatedRamMb": 580,
+      "runtimes": ["web_onnx", "web_wasm", "android_onnx"],
+      "quantization": "INT8 / Q8",
+      "accelerators": ["cpu", "wasm", "webgpu", "nnapi"],
+      "sha256": "fa3ef9902734ce5ae6f9ef2bdb2ba9a6c4b5785b09f4f420ce036573dc9d090b",
+      "checksumNote": "Decoder SHA-256 verified against Hugging Face LFS; encoder verified separately.",
+      "offlineCapable": true,
+      "profileTier": "BALANCED",
+      "description": "Balanced multilingual Whisper ASR (~77 MB ONNX quantized). Recommended default for movies, lectures, and podcasts.",
+      "knownLimitations": [
+        "May confuse closely related dialects without an explicit source-language hint."
+      ],
+      "files": [
+        {
+          "relativePath": "onnx/encoder_model_quantized.onnx",
+          "url": "https://huggingface.co/onnx-community/whisper-base/resolve/main/onnx/encoder_model_quantized.onnx",
+          "sizeBytes": 23201314,
+          "sha256": "5862993336bf33acd23736071aae2b32261d3b1b2f37780194460d4ef974dd46"
+        },
+        {
+          "relativePath": "onnx/decoder_model_merged_quantized.onnx",
+          "url": "https://huggingface.co/onnx-community/whisper-base/resolve/main/onnx/decoder_model_merged_quantized.onnx",
+          "sizeBytes": 53693315,
+          "sha256": "fa3ef9902734ce5ae6f9ef2bdb2ba9a6c4b5785b09f4f420ce036573dc9d090b"
+        }
+      ]
+    },
+    {
+      "id": "whisper-small",
+      "name": "Whisper Small (Quantized ONNX)",
+      "version": "1.0.0",
+      "task": "asr",
+      "sourceUrl": "https://huggingface.co/onnx-community/whisper-small",
+      "repoId": "onnx-community/whisper-small",
+      "license": "MIT",
+      "licenseUrl": "https://opensource.org/licenses/MIT",
+      "licenseClass": "PERMISSIVE_COMMERCIAL",
+      "commercialAllowed": true,
+      "supportedLanguages": [
+        "en","de","hi","bn","ta","te","mr","gu","kn","ml","pa","ur","sa","ar","fa","he","tr","fr","es","pt","it","nl","sv","no","da","fi","pl","uk","ru","el","ro","hu","cs","sk","hr","sr","bg","ja","ko","zh","yue","th","vi","id","ms","tl","sw"
+      ],
+      "requiredStorageBytes": 249077005,
+      "estimatedRamMb": 1450,
+      "runtimes": ["web_onnx", "web_wasm", "android_onnx"],
+      "quantization": "INT8 / Q8",
+      "accelerators": ["cpu", "wasm", "webgpu"],
+      "sha256": "ec07c3cbb64172c39791e26ee870a65ac22b458c36722bfe2776b3dbf741e0c9",
+      "checksumNote": "Decoder SHA-256 verified against Hugging Face LFS; encoder verified separately.",
+      "offlineCapable": true,
+      "profileTier": "MAX_QUALITY",
+      "description": "High-accuracy multilingual Whisper Small (~249 MB ONNX quantized). Stronger recognition on Hindi, Japanese, Arabic, German, and noisy dialogue.",
+      "knownLimitations": [
+        "Requires >= 2 GB free browser/device RAM for smooth decoding; slower without WebGPU or multi-core SIMD."
+      ],
+      "files": [
+        {
+          "relativePath": "onnx/encoder_model_quantized.onnx",
+          "url": "https://huggingface.co/onnx-community/whisper-small/resolve/main/onnx/encoder_model_quantized.onnx",
+          "sizeBytes": 92326160,
+          "sha256": "a43a83f3c5361cd591cfa7c36f14b43cf7cb22f47a415cc14a8d557be800fa92"
+        },
+        {
+          "relativePath": "onnx/decoder_model_merged_quantized.onnx",
+          "url": "https://huggingface.co/onnx-community/whisper-small/resolve/main/onnx/decoder_model_merged_quantized.onnx",
+          "sizeBytes": 156750845,
+          "sha256": "ec07c3cbb64172c39791e26ee870a65ac22b458c36722bfe2776b3dbf741e0c9"
+        }
+      ]
+    },
+    {
+      "id": "whisper-cpp-base-q5_1",
+      "name": "whisper.cpp GGML Base (Q5_1 Android Native)",
+      "version": "1.7.4",
+      "task": "asr",
+      "sourceUrl": "https://huggingface.co/ggerganov/whisper.cpp",
+      "repoId": "ggerganov/whisper.cpp",
+      "license": "MIT",
+      "licenseUrl": "https://opensource.org/licenses/MIT",
+      "licenseClass": "PERMISSIVE_COMMERCIAL",
+      "commercialAllowed": true,
+      "supportedLanguages": [
+        "en","de","hi","bn","ta","te","mr","gu","kn","ml","pa","ur","sa","ar","fa","he","tr","fr","es","pt","it","nl","sv","no","da","fi","pl","uk","ru","el","ro","hu","cs","sk","hr","sr","bg","ja","ko","zh","yue","th","vi","id","ms","tl","sw"
+      ],
+      "requiredStorageBytes": 59707625,
+      "estimatedRamMb": 320,
+      "runtimes": ["android_cpp"],
+      "quantization": "Q5_1 GGML",
+      "accelerators": ["cpu", "vulkan"],
+      "sha256": "422f1ae452ade6f30a004d7e5c6a43195e4433bc370bf23fac9cc591f01a8898",
+      "checksumNote": "Exact SHA-256 of ggml-base-q5_1.bin from ggerganov/whisper.cpp",
+      "offlineCapable": true,
+      "profileTier": "BALANCED",
+      "description": "Compact 5-bit quantized GGML weight file for Android whisper.cpp native inference (~59.7 MB).",
+      "knownLimitations": ["Android native whisper.cpp runtime target only."],
+      "files": [
+        {
+          "relativePath": "ggml-base-q5_1.bin",
+          "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base-q5_1.bin",
+          "sizeBytes": 59707625,
+          "sha256": "422f1ae452ade6f30a004d7e5c6a43195e4433bc370bf23fac9cc591f01a8898"
+        }
+      ]
+    },
+    {
+      "id": "whisper-cpp-small-q5_1",
+      "name": "whisper.cpp GGML Small (Q5_1 Android Native)",
+      "version": "1.7.4",
+      "task": "asr",
+      "sourceUrl": "https://huggingface.co/ggerganov/whisper.cpp",
+      "repoId": "ggerganov/whisper.cpp",
+      "license": "MIT",
+      "licenseUrl": "https://opensource.org/licenses/MIT",
+      "licenseClass": "PERMISSIVE_COMMERCIAL",
+      "commercialAllowed": true,
+      "supportedLanguages": [
+        "en","de","hi","bn","ta","te","mr","gu","kn","ml","pa","ur","sa","ar","fa","he","tr","fr","es","pt","it","nl","sv","no","da","fi","pl","uk","ru","el","ro","hu","cs","sk","hr","sr","bg","ja","ko","zh","yue","th","vi","id","ms","tl","sw"
+      ],
+      "requiredStorageBytes": 190085487,
+      "estimatedRamMb": 780,
+      "runtimes": ["android_cpp"],
+      "quantization": "Q5_1 GGML",
+      "accelerators": ["cpu", "vulkan"],
+      "sha256": "ae85e4a935d7a567bd102fe55afc16bb595bdb618e11b2fc7591bc08120411bb",
+      "checksumNote": "Exact SHA-256 of ggml-small-q5_1.bin from ggerganov/whisper.cpp",
+      "offlineCapable": true,
+      "profileTier": "MAX_QUALITY",
+      "description": "High-accuracy 5-bit quantized GGML Small model for Android native devices (~190 MB).",
+      "knownLimitations": ["Android native whisper.cpp runtime target; higher battery & thermal draw on sustained movies."],
+      "files": [
+        {
+          "relativePath": "ggml-small-q5_1.bin",
+          "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small-q5_1.bin",
+          "sizeBytes": 190085487,
+          "sha256": "ae85e4a935d7a567bd102fe55afc16bb595bdb618e11b2fc7591bc08120411bb"
+        }
+      ]
+    },
+    {
+      "id": "opus-mt-de-en",
+      "name": "OPUS-MT German → English",
+      "version": "1.0.0",
+      "task": "translation",
+      "sourceUrl": "https://huggingface.co/Xenova/opus-mt-de-en",
+      "repoId": "Xenova/opus-mt-de-en",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "licenseClass": "ATTRIBUTION_COMMERCIAL",
+      "commercialAllowed": true,
+      "supportedLanguages": ["de", "en"],
+      "supportedPairs": ["de-en"],
+      "requiredStorageBytes": 106019346,
+      "estimatedRamMb": 360,
+      "runtimes": ["web_onnx", "web_wasm", "android_onnx"],
+      "quantization": "INT8 ONNX",
+      "accelerators": ["cpu", "wasm", "webgpu", "nnapi"],
+      "sha256": "4712800584b2d77c2f9e620bf29523e2b20b62f65ade5011ee01780e2b0ea5d3",
+      "checksumNote": "Decoder SHA-256 verified against Hugging Face LFS; encoder sha256=4cedda8f8c89b72a42b3c6cd1e7a27f2de24457093e3bf80cb3e46829641fcd8",
+      "offlineCapable": true,
+      "profileTier": "FAST",
+      "description": "Fast bilingual Marian NMT model for German-to-English subtitle and dialogue translation (~106 MB).",
+      "knownLimitations": ["Single language direction (de -> en) only."],
+      "files": [
+        {
+          "relativePath": "onnx/encoder_model_quantized.onnx",
+          "url": "https://huggingface.co/Xenova/opus-mt-de-en/resolve/main/onnx/encoder_model_quantized.onnx",
+          "sizeBytes": 49366942,
+          "sha256": "4cedda8f8c89b72a42b3c6cd1e7a27f2de24457093e3bf80cb3e46829641fcd8"
+        },
+        {
+          "relativePath": "onnx/decoder_model_merged_quantized.onnx",
+          "url": "https://huggingface.co/Xenova/opus-mt-de-en/resolve/main/onnx/decoder_model_merged_quantized.onnx",
+          "sizeBytes": 56652404,
+          "sha256": "4712800584b2d77c2f9e620bf29523e2b20b62f65ade5011ee01780e2b0ea5d3"
+        }
+      ]
+    },
+    {
+      "id": "opus-mt-en-de",
+      "name": "OPUS-MT English → German",
+      "version": "1.0.0",
+      "task": "translation",
+      "sourceUrl": "https://huggingface.co/Xenova/opus-mt-en-de",
+      "repoId": "Xenova/opus-mt-en-de",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "licenseClass": "ATTRIBUTION_COMMERCIAL",
+      "commercialAllowed": true,
+      "supportedLanguages": ["en", "de"],
+      "supportedPairs": ["en-de"],
+      "requiredStorageBytes": 106019346,
+      "estimatedRamMb": 360,
+      "runtimes": ["web_onnx", "web_wasm", "android_onnx"],
+      "quantization": "INT8 ONNX",
+      "accelerators": ["cpu", "wasm", "webgpu", "nnapi"],
+      "sha256": "8b46a825964cdd182fe47cc780f0fb87d357eae1f47cf20aa63c1c09be5b510c",
+      "checksumNote": "Decoder SHA-256 verified against Hugging Face LFS.",
+      "offlineCapable": true,
+      "profileTier": "FAST",
+      "description": "Fast bilingual Marian NMT model for English-to-German translation.",
+      "knownLimitations": ["Single language direction (en -> de) only."],
+      "files": [
+        {
+          "relativePath": "onnx/encoder_model_quantized.onnx",
+          "url": "https://huggingface.co/Xenova/opus-mt-en-de/resolve/main/onnx/encoder_model_quantized.onnx",
+          "sizeBytes": 49366942,
+          "sha256": "15834b45fabd2dfb8c6c029b3ca3e7289aeefd90ece798ce42bcf548d1bd3b8d"
+        },
+        {
+          "relativePath": "onnx/decoder_model_merged_quantized.onnx",
+          "url": "https://huggingface.co/Xenova/opus-mt-en-de/resolve/main/onnx/decoder_model_merged_quantized.onnx",
+          "sizeBytes": 56652404,
+          "sha256": "8b46a825964cdd182fe47cc780f0fb87d357eae1f47cf20aa63c1c09be5b510c"
+        }
+      ]
+    },
+    {
+      "id": "opus-mt-en-hi",
+      "name": "OPUS-MT English → Hindi",
+      "version": "1.0.0",
+      "task": "translation",
+      "sourceUrl": "https://huggingface.co/Xenova/opus-mt-en-hi",
+      "repoId": "Xenova/opus-mt-en-hi",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "licenseClass": "ATTRIBUTION_COMMERCIAL",
+      "commercialAllowed": true,
+      "supportedLanguages": ["en", "hi"],
+      "supportedPairs": ["en-hi"],
+      "requiredStorageBytes": 109976118,
+      "estimatedRamMb": 370,
+      "runtimes": ["web_onnx", "web_wasm", "android_onnx"],
+      "quantization": "INT8 ONNX",
+      "accelerators": ["cpu", "wasm", "webgpu", "nnapi"],
+      "sha256": "8baba43a14b15ca4543d30ab36e7d34f2e516fb9af7e0b83b77a5e6a6f66d198",
+      "checksumNote": "Decoder SHA-256 verified against Hugging Face LFS.",
+      "offlineCapable": true,
+      "profileTier": "FAST",
+      "description": "Dedicated English-to-Hindi Devanagari translation model (~110 MB).",
+      "knownLimitations": ["Single language direction (en -> hi) only; formal register may require glossary tuning for technical terms."],
+      "files": [
+        {
+          "relativePath": "onnx/encoder_model_quantized.onnx",
+          "url": "https://huggingface.co/Xenova/opus-mt-en-hi/resolve/main/onnx/encoder_model_quantized.onnx",
+          "sizeBytes": 51337630,
+          "sha256": "3045cd6eaf06db96cff853204d6f0ffeb0c5af238a4f5a87a19fcaa94f7493c4"
+        },
+        {
+          "relativePath": "onnx/decoder_model_merged_quantized.onnx",
+          "url": "https://huggingface.co/Xenova/opus-mt-en-hi/resolve/main/onnx/decoder_model_merged_quantized.onnx",
+          "sizeBytes": 58638488,
+          "sha256": "8baba43a14b15ca4543d30ab36e7d34f2e516fb9af7e0b83b77a5e6a6f66d198"
+        }
+      ]
+    },
+    {
+      "id": "opus-mt-hi-en",
+      "name": "OPUS-MT Hindi → English",
+      "version": "1.0.0",
+      "task": "translation",
+      "sourceUrl": "https://huggingface.co/Xenova/opus-mt-hi-en",
+      "repoId": "Xenova/opus-mt-hi-en",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "licenseClass": "ATTRIBUTION_COMMERCIAL",
+      "commercialAllowed": true,
+      "supportedLanguages": ["hi", "en"],
+      "supportedPairs": ["hi-en"],
+      "requiredStorageBytes": 109130074,
+      "estimatedRamMb": 370,
+      "runtimes": ["web_onnx", "web_wasm", "android_onnx"],
+      "quantization": "INT8 ONNX",
+      "accelerators": ["cpu", "wasm", "webgpu", "nnapi"],
+      "sha256": "52655659006c8ce742cc761282d49b3be4e73bfbf080f1b6a546aa96170d5813",
+      "checksumNote": "Decoder SHA-256 verified against Hugging Face LFS.",
+      "offlineCapable": true,
+      "profileTier": "FAST",
+      "description": "Dedicated Hindi-to-English translation model (~109 MB).",
+      "knownLimitations": ["Code-mixed Hinglish spoken dialogue may perform better via Whisper direct-to-English or M2M-100."],
+      "files": [
+        {
+          "relativePath": "onnx/encoder_model_quantized.onnx",
+          "url": "https://huggingface.co/Xenova/opus-mt-hi-en/resolve/main/onnx/encoder_model_quantized.onnx",
+          "sizeBytes": 50916254,
+          "sha256": "dc5a1b084a83019bbb9798809dea5f2d16cc30a9a257238ec93120b3c2892ebf"
+        },
+        {
+          "relativePath": "onnx/decoder_model_merged_quantized.onnx",
+          "url": "https://huggingface.co/Xenova/opus-mt-hi-en/resolve/main/onnx/decoder_model_merged_quantized.onnx",
+          "sizeBytes": 58213820,
+          "sha256": "52655659006c8ce742cc761282d49b3be4e73bfbf080f1b6a546aa96170d5813"
+        }
+      ]
+    },
+    {
+      "id": "opus-mt-ja-en",
+      "name": "OPUS-MT Japanese → English",
+      "version": "1.0.0",
+      "task": "translation",
+      "sourceUrl": "https://huggingface.co/Xenova/opus-mt-ja-en",
+      "repoId": "Xenova/opus-mt-ja-en",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "licenseClass": "ATTRIBUTION_COMMERCIAL",
+      "commercialAllowed": true,
+      "supportedLanguages": ["ja", "en"],
+      "supportedPairs": ["ja-en"],
+      "requiredStorageBytes": 108707566,
+      "estimatedRamMb": 380,
+      "runtimes": ["web_onnx", "web_wasm", "android_onnx"],
+      "quantization": "INT8 ONNX",
+      "accelerators": ["cpu", "wasm", "webgpu", "nnapi"],
+      "sha256": "b304d0014e4e1575437b6af95467b6cb54405d923732d8359113bd6dbbee93c0",
+      "checksumNote": "Decoder SHA-256 verified against Hugging Face LFS.",
+      "offlineCapable": true,
+      "profileTier": "FAST",
+      "description": "Dedicated Japanese-to-English NMT model (~109 MB).",
+      "knownLimitations": ["Subject-dropped colloquial movie dialogue benefits from context-window translation."],
+      "files": [
+        {
+          "relativePath": "onnx/encoder_model_quantized.onnx",
+          "url": "https://huggingface.co/Xenova/opus-mt-ja-en/resolve/main/onnx/encoder_model_quantized.onnx",
+          "sizeBytes": 50705822,
+          "sha256": "345262b16bcdda1468b0f3380c112b7ce79f731176b4b1d21f6edd5b2ae0d25c"
+        },
+        {
+          "relativePath": "onnx/decoder_model_merged_quantized.onnx",
+          "url": "https://huggingface.co/Xenova/opus-mt-ja-en/resolve/main/onnx/decoder_model_merged_quantized.onnx",
+          "sizeBytes": 58001744,
+          "sha256": "b304d0014e4e1575437b6af95467b6cb54405d923732d8359113bd6dbbee93c0"
+        }
+      ]
+    },
+    {
+      "id": "opus-mt-fr-en",
+      "name": "OPUS-MT French → English",
+      "version": "1.0.0",
+      "task": "translation",
+      "sourceUrl": "https://huggingface.co/Xenova/opus-mt-fr-en",
+      "repoId": "Xenova/opus-mt-fr-en",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "licenseClass": "ATTRIBUTION_COMMERCIAL",
+      "commercialAllowed": true,
+      "supportedLanguages": ["fr", "en"],
+      "supportedPairs": ["fr-en"],
+      "requiredStorageBytes": 107471910,
+      "estimatedRamMb": 360,
+      "runtimes": ["web_onnx", "web_wasm", "android_onnx"],
+      "quantization": "INT8 ONNX",
+      "accelerators": ["cpu", "wasm", "webgpu", "nnapi"],
+      "sha256": "73bc7ac8e29c42e6f212ebcc29a2991d3646a04aabb642c0036aa54b40e4e1a9",
+      "checksumNote": "Decoder SHA-256 verified against Hugging Face LFS.",
+      "offlineCapable": true,
+      "profileTier": "FAST",
+      "description": "Dedicated French-to-English NMT model (~107 MB).",
+      "knownLimitations": ["Single language direction (fr -> en) only."],
+      "files": [
+        {
+          "relativePath": "onnx/encoder_model_quantized.onnx",
+          "url": "https://huggingface.co/Xenova/opus-mt-fr-en/resolve/main/onnx/encoder_model_quantized.onnx",
+          "sizeBytes": 50090398,
+          "sha256": "e727cb26ac6bf816394c49671af69c9ae5798868fed1e40849872415dffc1772"
+        },
+        {
+          "relativePath": "onnx/decoder_model_merged_quantized.onnx",
+          "url": "https://huggingface.co/Xenova/opus-mt-fr-en/resolve/main/onnx/decoder_model_merged_quantized.onnx",
+          "sizeBytes": 57381512,
+          "sha256": "73bc7ac8e29c42e6f212ebcc29a2991d3646a04aabb642c0036aa54b40e4e1a9"
+        }
+      ]
+    },
+    {
+      "id": "opus-mt-en-fr",
+      "name": "OPUS-MT English → French",
+      "version": "1.0.0",
+      "task": "translation",
+      "sourceUrl": "https://huggingface.co/Xenova/opus-mt-en-fr",
+      "repoId": "Xenova/opus-mt-en-fr",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "licenseClass": "ATTRIBUTION_COMMERCIAL",
+      "commercialAllowed": true,
+      "supportedLanguages": ["en", "fr"],
+      "supportedPairs": ["en-fr"],
+      "requiredStorageBytes": 107471910,
+      "estimatedRamMb": 360,
+      "runtimes": ["web_onnx", "web_wasm", "android_onnx"],
+      "quantization": "INT8 ONNX",
+      "accelerators": ["cpu", "wasm", "webgpu", "nnapi"],
+      "sha256": "333b244bce16023df04541c8cf9fd60aec9b0569da393c4b831d561897b0bda8",
+      "checksumNote": "Decoder SHA-256 verified against Hugging Face LFS.",
+      "offlineCapable": true,
+      "profileTier": "FAST",
+      "description": "Dedicated English-to-French NMT model (~107 MB).",
+      "knownLimitations": ["Single language direction (en -> fr) only."],
+      "files": [
+        {
+          "relativePath": "onnx/encoder_model_quantized.onnx",
+          "url": "https://huggingface.co/Xenova/opus-mt-en-fr/resolve/main/onnx/encoder_model_quantized.onnx",
+          "sizeBytes": 50090398,
+          "sha256": "0a81bdba62f53223740a8c6c6f58e716eba8ea1f92dfa569caf27ed5e3b6a0f7"
+        },
+        {
+          "relativePath": "onnx/decoder_model_merged_quantized.onnx",
+          "url": "https://huggingface.co/Xenova/opus-mt-en-fr/resolve/main/onnx/decoder_model_merged_quantized.onnx",
+          "sizeBytes": 57381512,
+          "sha256": "333b244bce16023df04541c8cf9fd60aec9b0569da393c4b831d561897b0bda8"
+        }
+      ]
+    },
+    {
+      "id": "opus-mt-es-en",
+      "name": "OPUS-MT Spanish → English",
+      "version": "1.0.0",
+      "task": "translation",
+      "sourceUrl": "https://huggingface.co/Xenova/opus-mt-es-en",
+      "repoId": "Xenova/opus-mt-es-en",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "licenseClass": "ATTRIBUTION_COMMERCIAL",
+      "commercialAllowed": true,
+      "supportedLanguages": ["es", "en"],
+      "supportedPairs": ["es-en"],
+      "requiredStorageBytes": 113112546,
+      "estimatedRamMb": 360,
+      "runtimes": ["web_onnx", "web_wasm", "android_onnx"],
+      "quantization": "INT8 ONNX",
+      "accelerators": ["cpu", "wasm", "webgpu", "nnapi"],
+      "sha256": "4cd91ab30240d295ce907b5100826031838c672005e57e524d711122d75605fa",
+      "checksumNote": "Decoder SHA-256 verified against Hugging Face LFS.",
+      "offlineCapable": true,
+      "profileTier": "FAST",
+      "description": "Dedicated Spanish-to-English NMT model (~113 MB).",
+      "knownLimitations": ["Single language direction (es -> en) only."],
+      "files": [
+        {
+          "relativePath": "onnx/encoder_model_quantized.onnx",
+          "url": "https://huggingface.co/Xenova/opus-mt-es-en/resolve/main/onnx/encoder_model_quantized.onnx",
+          "sizeBytes": 52899742,
+          "sha256": "c01e70f8455efc350831aa2af7ed187b16829241f0018ba07d1ba643a391bc18"
+        },
+        {
+          "relativePath": "onnx/decoder_model_merged_quantized.onnx",
+          "url": "https://huggingface.co/Xenova/opus-mt-es-en/resolve/main/onnx/decoder_model_merged_quantized.onnx",
+          "sizeBytes": 60212804,
+          "sha256": "4cd91ab30240d295ce907b5100826031838c672005e57e524d711122d75605fa"
+        }
+      ]
+    },
+    {
+      "id": "opus-mt-en-es",
+      "name": "OPUS-MT English → Spanish",
+      "version": "1.0.0",
+      "task": "translation",
+      "sourceUrl": "https://huggingface.co/Xenova/opus-mt-en-es",
+      "repoId": "Xenova/opus-mt-en-es",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "licenseClass": "ATTRIBUTION_COMMERCIAL",
+      "commercialAllowed": true,
+      "supportedLanguages": ["en", "es"],
+      "supportedPairs": ["en-es"],
+      "requiredStorageBytes": 113112546,
+      "estimatedRamMb": 360,
+      "runtimes": ["web_onnx", "web_wasm", "android_onnx"],
+      "quantization": "INT8 ONNX",
+      "accelerators": ["cpu", "wasm", "webgpu", "nnapi"],
+      "sha256": "58ee5ddd6e22d1693d8722b90c1486afb93700a4376cf28fd74175052ad530ae",
+      "checksumNote": "Decoder SHA-256 verified against Hugging Face LFS.",
+      "offlineCapable": true,
+      "profileTier": "FAST",
+      "description": "Dedicated English-to-Spanish NMT model (~113 MB).",
+      "knownLimitations": ["Single language direction (en -> es) only."],
+      "files": [
+        {
+          "relativePath": "onnx/encoder_model_quantized.onnx",
+          "url": "https://huggingface.co/Xenova/opus-mt-en-es/resolve/main/onnx/encoder_model_quantized.onnx",
+          "sizeBytes": 52899742,
+          "sha256": "03434edd1147e6c49e22066e9dc5888235e99cc35a6711d1c4ea5b06455d5da9"
+        },
+        {
+          "relativePath": "onnx/decoder_model_merged_quantized.onnx",
+          "url": "https://huggingface.co/Xenova/opus-mt-en-es/resolve/main/onnx/decoder_model_merged_quantized.onnx",
+          "sizeBytes": 60212804,
+          "sha256": "58ee5ddd6e22d1693d8722b90c1486afb93700a4376cf28fd74175052ad530ae"
+        }
+      ]
+    },
+    {
+      "id": "opus-mt-ar-en",
+      "name": "OPUS-MT Arabic → English",
+      "version": "1.0.0",
+      "task": "translation",
+      "sourceUrl": "https://huggingface.co/Xenova/opus-mt-ar-en",
+      "repoId": "Xenova/opus-mt-ar-en",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "licenseClass": "ATTRIBUTION_COMMERCIAL",
+      "commercialAllowed": true,
+      "supportedLanguages": ["ar", "en"],
+      "supportedPairs": ["ar-en"],
+      "requiredStorageBytes": 110884870,
+      "estimatedRamMb": 370,
+      "runtimes": ["web_onnx", "web_wasm", "android_onnx"],
+      "quantization": "INT8 ONNX",
+      "accelerators": ["cpu", "wasm", "webgpu", "nnapi"],
+      "sha256": "cdb25ae736afe9d48035b0ea311ab4b25f315810fab7f3c6f6cb0d8d87af35fa",
+      "checksumNote": "Decoder SHA-256 verified against Hugging Face LFS.",
+      "offlineCapable": true,
+      "profileTier": "FAST",
+      "description": "Dedicated Arabic-to-English NMT model (~111 MB) with full RTL script handling.",
+      "knownLimitations": ["Trained primarily on Modern Standard Arabic; regional dialects may need M2M-100 or Whisper direct-to-English."],
+      "files": [
+        {
+          "relativePath": "onnx/encoder_model_quantized.onnx",
+          "url": "https://huggingface.co/Xenova/opus-mt-ar-en/resolve/main/onnx/encoder_model_quantized.onnx",
+          "sizeBytes": 51790238,
+          "sha256": "d9b0d612acff86cf87634b49bda566d1ef39b312837de549786ea18fecefc708"
+        },
+        {
+          "relativePath": "onnx/decoder_model_merged_quantized.onnx",
+          "url": "https://huggingface.co/Xenova/opus-mt-ar-en/resolve/main/onnx/decoder_model_merged_quantized.onnx",
+          "sizeBytes": 59094632,
+          "sha256": "cdb25ae736afe9d48035b0ea311ab4b25f315810fab7f3c6f6cb0d8d87af35fa"
+        }
+      ]
+    },
+    {
+      "id": "opus-mt-zh-en",
+      "name": "OPUS-MT Chinese → English",
+      "version": "1.0.0",
+      "task": "translation",
+      "sourceUrl": "https://huggingface.co/Xenova/opus-mt-zh-en",
+      "repoId": "Xenova/opus-mt-zh-en",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "licenseClass": "ATTRIBUTION_COMMERCIAL",
+      "commercialAllowed": true,
+      "supportedLanguages": ["zh", "en"],
+      "supportedPairs": ["zh-en"],
+      "requiredStorageBytes": 113112546,
+      "estimatedRamMb": 380,
+      "runtimes": ["web_onnx", "web_wasm", "android_onnx"],
+      "quantization": "INT8 ONNX",
+      "accelerators": ["cpu", "wasm", "webgpu", "nnapi"],
+      "sha256": "c6b7f04ff1ba0fbd1bf6852599b4c0cad6fe512d57cd887f44ef36cf705424cb",
+      "checksumNote": "Decoder SHA-256 verified against Hugging Face LFS.",
+      "offlineCapable": true,
+      "profileTier": "FAST",
+      "description": "Dedicated Mandarin Chinese-to-English NMT model (~113 MB).",
+      "knownLimitations": ["Single language direction (zh -> en) only."],
+      "files": [
+        {
+          "relativePath": "onnx/encoder_model_quantized.onnx",
+          "url": "https://huggingface.co/Xenova/opus-mt-zh-en/resolve/main/onnx/encoder_model_quantized.onnx",
+          "sizeBytes": 52899742,
+          "sha256": "84d5e171b626bc8b6b220d022ac58696e9528c25deeacca62b5cbf4364547a99"
+        },
+        {
+          "relativePath": "onnx/decoder_model_merged_quantized.onnx",
+          "url": "https://huggingface.co/Xenova/opus-mt-zh-en/resolve/main/onnx/decoder_model_merged_quantized.onnx",
+          "sizeBytes": 60212804,
+          "sha256": "c6b7f04ff1ba0fbd1bf6852599b4c0cad6fe512d57cd887f44ef36cf705424cb"
+        }
+      ]
+    },
+    {
+      "id": "opus-mt-ko-en",
+      "name": "OPUS-MT Korean → English",
+      "version": "1.0.0",
+      "task": "translation",
+      "sourceUrl": "https://huggingface.co/Xenova/opus-mt-ko-en",
+      "repoId": "Xenova/opus-mt-ko-en",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "licenseClass": "ATTRIBUTION_COMMERCIAL",
+      "commercialAllowed": true,
+      "supportedLanguages": ["ko", "en"],
+      "supportedPairs": ["ko-en"],
+      "requiredStorageBytes": 113112544,
+      "estimatedRamMb": 380,
+      "runtimes": ["web_onnx", "web_wasm", "android_onnx"],
+      "quantization": "INT8 ONNX",
+      "accelerators": ["cpu", "wasm", "webgpu", "nnapi"],
+      "sha256": "e131732653a6d3cec42a8b65f8844980042b036bdaca931446bc4b3530bc3506",
+      "checksumNote": "Decoder SHA-256 verified against Hugging Face LFS.",
+      "offlineCapable": true,
+      "profileTier": "FAST",
+      "description": "Dedicated Korean-to-English NMT model (~113 MB).",
+      "knownLimitations": ["Single language direction (ko -> en) only."],
+      "files": [
+        {
+          "relativePath": "onnx/encoder_model_quantized.onnx",
+          "url": "https://huggingface.co/Xenova/opus-mt-ko-en/resolve/main/onnx/encoder_model_quantized.onnx",
+          "sizeBytes": 52899741,
+          "sha256": "210e1d2cb5b457cdeeffe288099cc9d1df9f13c35dc3d39fde4ba252af877380"
+        },
+        {
+          "relativePath": "onnx/decoder_model_merged_quantized.onnx",
+          "url": "https://huggingface.co/Xenova/opus-mt-ko-en/resolve/main/onnx/decoder_model_merged_quantized.onnx",
+          "sizeBytes": 60212803,
+          "sha256": "e131732653a6d3cec42a8b65f8844980042b036bdaca931446bc4b3530bc3506"
+        }
+      ]
+    },
+    {
+      "id": "opus-mt-ru-en",
+      "name": "OPUS-MT Russian → English",
+      "version": "1.0.0",
+      "task": "translation",
+      "sourceUrl": "https://huggingface.co/Xenova/opus-mt-ru-en",
+      "repoId": "Xenova/opus-mt-ru-en",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "licenseClass": "ATTRIBUTION_COMMERCIAL",
+      "commercialAllowed": true,
+      "supportedLanguages": ["ru", "en"],
+      "supportedPairs": ["ru-en"],
+      "requiredStorageBytes": 110560022,
+      "estimatedRamMb": 370,
+      "runtimes": ["web_onnx", "web_wasm", "android_onnx"],
+      "quantization": "INT8 ONNX",
+      "accelerators": ["cpu", "wasm", "webgpu", "nnapi"],
+      "sha256": "25e7ff97b201bce64ab9c39749761d657b70b8602bcbc1ce01c67f713e90ffdf",
+      "checksumNote": "Decoder SHA-256 verified against Hugging Face LFS.",
+      "offlineCapable": true,
+      "profileTier": "FAST",
+      "description": "Dedicated Russian-to-English NMT model (~111 MB).",
+      "knownLimitations": ["Single language direction (ru -> en) only."],
+      "files": [
+        {
+          "relativePath": "onnx/encoder_model_quantized.onnx",
+          "url": "https://huggingface.co/Xenova/opus-mt-ru-en/resolve/main/onnx/encoder_model_quantized.onnx",
+          "sizeBytes": 51628446,
+          "sha256": "c10df0466540534bb70c4402d539c349b8bfa9968184cad89f51408cf13e7eb7"
+        },
+        {
+          "relativePath": "onnx/decoder_model_merged_quantized.onnx",
+          "url": "https://huggingface.co/Xenova/opus-mt-ru-en/resolve/main/onnx/decoder_model_merged_quantized.onnx",
+          "sizeBytes": 58931576,
+          "sha256": "25e7ff97b201bce64ab9c39749761d657b70b8602bcbc1ce01c67f713e90ffdf"
+        }
+      ]
+    },
+    {
+      "id": "m2m100-418m",
+      "name": "M2M-100 418M (100-Language Multilingual)",
+      "version": "1.0.0",
+      "task": "translation",
+      "sourceUrl": "https://huggingface.co/Xenova/m2m100_418M",
+      "repoId": "Xenova/m2m100_418M",
+      "license": "MIT",
+      "licenseUrl": "https://opensource.org/licenses/MIT",
+      "licenseClass": "PERMISSIVE_COMMERCIAL",
+      "commercialAllowed": true,
+      "supportedLanguages": [
+        "en","de","hi","bn","ta","mr","gu","kn","ml","pa","ur","ar","fa","he","tr","fr","es","pt","it","nl","sv","no","da","fi","pl","uk","ru","el","ro","hu","cs","sk","hr","sr","bg","ja","ko","zh","th","vi","id","ms","tl","sw"
+      ],
+      "requiredStorageBytes": 631984548,
+      "estimatedRamMb": 1850,
+      "runtimes": ["web_onnx", "web_wasm", "android_onnx"],
+      "quantization": "INT8 ONNX",
+      "accelerators": ["cpu", "wasm", "webgpu"],
+      "sha256": "007654bcabb6cea6fd3bde34ce933137b431330b3755781145d7b6906270b45a",
+      "checksumNote": "Decoder SHA-256 verified against Hugging Face LFS; encoder sha256=13a94e354a9140764eb81102d77d3ec6952d796e6f113c651eeb3c3443da0386",
+      "offlineCapable": true,
+      "profileTier": "BALANCED",
+      "description": "MIT-licensed 100-language direct many-to-many translation model (~632 MB quantized). Covers Tamil, Bengali, Marathi, Gujarati, Kannada, Malayalam, Punjabi, Urdu, Arabic, Japanese, Korean, European & Southeast Asian languages without pivoting.",
+      "knownLimitations": [
+        "Does not include Telugu (te), Sanskrit (sa), or Cantonese (yue); larger ~1.85 GB memory footprint."
+      ],
+      "files": [
+        {
+          "relativePath": "onnx/encoder_model_quantized.onnx",
+          "url": "https://huggingface.co/Xenova/m2m100_418M/resolve/main/onnx/encoder_model_quantized.onnx",
+          "sizeBytes": 287856370,
+          "sha256": "13a94e354a9140764eb81102d77d3ec6952d796e6f113c651eeb3c3443da0386"
+        },
+        {
+          "relativePath": "onnx/decoder_model_merged_quantized.onnx",
+          "url": "https://huggingface.co/Xenova/m2m100_418M/resolve/main/onnx/decoder_model_merged_quantized.onnx",
+          "sizeBytes": 344128178,
+          "sha256": "007654bcabb6cea6fd3bde34ce933137b431330b3755781145d7b6906270b45a"
+        }
+      ]
+    },
+    {
+      "id": "nllb-200-distilled-600m",
+      "name": "NLLB-200 Distilled 600M (Non-Commercial Opt-In)",
+      "version": "1.0.0",
+      "task": "translation",
+      "sourceUrl": "https://huggingface.co/Xenova/nllb-200-distilled-600M",
+      "repoId": "Xenova/nllb-200-distilled-600M",
+      "license": "CC-BY-NC-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "licenseClass": "NON_COMMERCIAL",
+      "commercialAllowed": false,
+      "supportedLanguages": [
+        "en","de","hi","bn","ta","te","mr","gu","kn","ml","pa","ur","sa","ar","fa","he","tr","fr","es","pt","it","nl","sv","no","da","fi","pl","uk","ru","el","ro","hu","cs","sk","hr","sr","bg","ja","ko","zh","yue","th","vi","id","ms","tl","sw"
+      ],
+      "requiredStorageBytes": 894626254,
+      "estimatedRamMb": 2400,
+      "runtimes": ["web_onnx", "web_wasm", "android_onnx"],
+      "quantization": "INT8 ONNX",
+      "accelerators": ["cpu", "wasm", "webgpu"],
+      "sha256": "dd66608c2a4194e78f95548fa0e64f24302303698c5b09fa8e1f9e16ec00676b",
+      "checksumNote": "Decoder SHA-256 verified against Hugging Face LFS; encoder sha256=5cde664eacba07a62f198857ec6c06e09572b1ebb77c8137f1fa99ac604a3a28",
+      "offlineCapable": true,
+      "profileTier": "MAX_QUALITY",
+      "description": "Meta NLLB-200 Distilled 600M (~895 MB quantized) supporting 200 languages including Telugu, Sanskrit, and Cantonese. Disabled by default due to CC-BY-NC-4.0 Non-Commercial license.",
+      "knownLimitations": [
+        "Licensed under CC-BY-NC-4.0 (Non-Commercial use only). Must be explicitly enabled by the user; blocked in commercial-safe mode.",
+        "Requires >= 2.5 GB RAM."
+      ],
+      "files": [
+        {
+          "relativePath": "onnx/encoder_model_quantized.onnx",
+          "url": "https://huggingface.co/Xenova/nllb-200-distilled-600M/resolve/main/onnx/encoder_model_quantized.onnx",
+          "sizeBytes": 419120483,
+          "sha256": "5cde664eacba07a62f198857ec6c06e09572b1ebb77c8137f1fa99ac604a3a28"
+        },
+        {
+          "relativePath": "onnx/decoder_model_merged_quantized.onnx",
+          "url": "https://huggingface.co/Xenova/nllb-200-distilled-600M/resolve/main/onnx/decoder_model_merged_quantized.onnx",
+          "sizeBytes": 475505771,
+          "sha256": "dd66608c2a4194e78f95548fa0e64f24302303698c5b09fa8e1f9e16ec00676b"
+        }
+      ]
+    }
+  ]
+}

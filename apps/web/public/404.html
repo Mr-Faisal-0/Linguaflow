@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>LINGUAFLOW</title>
+    <script>
+      (function () {
+        var path = window.location.pathname;
+        var base = '/Linguaflow';
+        var route = path.startsWith(base) ? path.slice(base.length) : path;
+        if (!route || route === '/') route = '/';
+        window.location.replace(window.location.origin + base + '/#' + route + window.location.search);
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>

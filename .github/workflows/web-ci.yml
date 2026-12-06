@@ -1,0 +1,39 @@
+name: Web CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  web-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate registries & license inventory
+        run: |
+          npm run validate:registry
+          npm run audit:licenses
+
+      - name: Lint & Typecheck
+        run: |
+          npm run lint
+          npm run typecheck
+
+      - name: Run Unit, Sync, Integration & Performance Tests
+        run: npm test
+
+      - name: Build Production Bundle
+        env:
+          VITE_BASE_PATH: /Linguaflow/
+        run: npm run build

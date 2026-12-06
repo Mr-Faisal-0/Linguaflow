@@ -1,0 +1,30 @@
+{
+  "name": "linguaflow",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LINGUAFLOW — Your Media. Your Language. Your Device. Local-first AI media translation and multilingual accessibility studio.",
+  "license": "MIT",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/web",
+    "tests"
+  ],
+  "scripts": {
+    "dev": "npm --workspace=@linguaflow/web run dev",
+    "build": "npm run validate:registry && npm --workspace=@linguaflow/web run build",
+    "lint": "npm --workspace=@linguaflow/web run lint",
+    "typecheck": "npm run typecheck:packages && npm --workspace=@linguaflow/web run typecheck && npm --workspace=@linguaflow/tests run typecheck",
+    "typecheck:packages": "tsc -p packages/contracts/tsconfig.json && tsc -p packages/language-registry/tsconfig.json && tsc -p packages/subtitle-core/tsconfig.json && tsc -p packages/glossary-core/tsconfig.json && tsc -p packages/translation-routing/tsconfig.json",
+    "test": "npm --workspace=@linguaflow/tests run test",
+    "test:unit": "npm --workspace=@linguaflow/tests run test:unit",
+    "test:integration": "npm --workspace=@linguaflow/tests run test:integration",
+    "test:perf": "npm --workspace=@linguaflow/tests run test:perf",
+    "validate:registry": "node scripts/validate-registry.mjs",
+    "audit:licenses": "node scripts/check-licenses.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2",
+    "vitest": "^3.1.1"
+  }
+}
