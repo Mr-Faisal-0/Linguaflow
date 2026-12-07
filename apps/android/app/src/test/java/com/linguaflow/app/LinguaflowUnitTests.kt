@@ -113,6 +113,74 @@ class LinguaflowUnitTests {
     }
 
     @Test
+    fun routerPrioritizesOnnxWhisperAheadOfGgml() {
+        val langs = listOf(
+            LanguageInfo(code = "de", name = "German", nativeName = "Deutsch", script = "Latin"),
+            LanguageInfo(code = "en", name = "English", nativeName = "English", script = "Latin")
+        )
+        val catalog = listOf(
+            ModelCatalogEntry(
+                id = "whisper-cpp-base-q5_1",
+                name = "whisper.cpp GGML Base",
+                version = "1.7.4",
+                task = "asr",
+                sourceUrl = "https://huggingface.co/ggerganov/whisper.cpp",
+                repoId = "ggerganov/whisper.cpp",
+                license = "MIT",
+                licenseClass = "PERMISSIVE_COMMERCIAL",
+                commercialAllowed = true,
+                requiredStorageBytes = 59_707_625L,
+                estimatedRamMb = 320,
+                runtimes = listOf("android_cpp")
+            ),
+            ModelCatalogEntry(
+                id = "whisper-base",
+                name = "Whisper Base (Quantized ONNX)",
+                version = "1.0.0",
+                task = "asr",
+                sourceUrl = "https://huggingface.co/onnx-community/whisper-base",
+                repoId = "onnx-community/whisper-base",
+                license = "MIT",
+                licenseClass = "PERMISSIVE_COMMERCIAL",
+                commercialAllowed = true,
+                requiredStorageBytes = 76_894_629L,
+                estimatedRamMb = 580,
+                runtimes = listOf("android_onnx")
+            ),
+            ModelCatalogEntry(
+                id = "whisper-small",
+                name = "Whisper Small (Quantized ONNX)",
+                version = "1.0.0",
+                task = "asr",
+                sourceUrl = "https://huggingface.co/onnx-community/whisper-small",
+                repoId = "onnx-community/whisper-small",
+                license = "MIT",
+                licenseClass = "PERMISSIVE_COMMERCIAL",
+                commercialAllowed = true,
+                requiredStorageBytes = 249_077_005L,
+                estimatedRamMb = 1450,
+                runtimes = listOf("android_onnx")
+            )
+        )
+
+        // Even if only whisper-cpp GGML is downloaded, BALANCED picks runnable ONNX Whisper Base
+        val balanced = TranslationRouter.selectRoute(
+            "de", "en", QualityProfile.BALANCED, langs, catalog, setOf("whisper-cpp-base-q5_1"),
+            allowNonCommercial = false, strictOfflineMode = false
+        )
+        assertEquals("whisper-base", balanced.asrModel?.id)
+
+        val maxQuality = TranslationRouter.selectRoute(
+            "de", "en", QualityProfile.MAX_QUALITY, langs, catalog, setOf("whisper-cpp-base-q5_1"),
+            allowNonCommercial = false, strictOfflineMode = false
+        )
+        assertEquals("whisper-small", maxQuality.asrModel?.id)
+
+        assertEquals("hi", TranslationRouter.inferProbableSourceLanguage("नमस्ते दुनिया", "en"))
+        assertEquals("en", TranslationRouter.inferProbableSourceLanguage("Hello world", "hi"))
+    }
+
+    @Test
     fun modelVerifierComputesExactSha256() {
         val tmp = File.createTempFile("linguaflow-sha", ".bin")
         try {

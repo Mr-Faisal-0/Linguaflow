@@ -4,7 +4,7 @@
 **Core Principle:** LINGUAFLOW is a local-first AI media translation and subtitle studio. No user account is required, no media or audio ever leaves your device, and once models are downloaded you can work 100% offline.
 
 * **Live Web Application:** [https://mr-faisal-0.github.io/Linguaflow/](https://mr-faisal-0.github.io/Linguaflow/)
-* **Android APK (v1.0.0 Release):** [https://github.com/Mr-Faisal-0/Linguaflow/releases/tag/v1.0.0](https://github.com/Mr-Faisal-0/Linguaflow/releases/tag/v1.0.0)
+* **Android APK (v1.0.1 Release):** [https://github.com/Mr-Faisal-0/Linguaflow/releases/tag/v1.0.1](https://github.com/Mr-Faisal-0/Linguaflow/releases/tag/v1.0.1)
 * **Source Repository:** [https://github.com/Mr-Faisal-0/Linguaflow](https://github.com/Mr-Faisal-0/Linguaflow)
 
 ---
@@ -29,18 +29,18 @@
 2. **Optional — Install as an Offline App (PWA):**
    * On desktop Chrome/Edge, click the **Install app** icon in the address bar (or open the browser menu -> **Save and share / Apps -> Install LINGUAFLOW**).
    * On Android Chrome / iOS Safari, open the browser menu -> **Add to Home screen / Install app**.
-   * The bundled service worker (`sw.js`) caches the app shell (`index.html`, `manifest.webmanifest`, `icon.svg`, scripts, and styles) so the interface loads without internet after your first visit.
+   * The bundled service worker (`sw.js`) caches app shell assets (`manifest.webmanifest`, `icon.svg`, scripts, and styles) and uses network-first navigation loading for `index.html` with offline fallback so deployments propagate automatically.
 3. **Browser Storage:** Downloaded AI models are persisted inside Origin Private File System (**OPFS**), **IndexedDB**, and the browser Cache API (`transformers-cache`). Avoid Incognito/Private browsing windows if you want downloaded weights and subtitle projects to stay saved between sessions.
 
-### B. Android Application (APK v1.0.0)
+### B. Android Application (APK v1.0.1)
 
 * **Requirements:** Android 8.0+ (`minSdk = 26`, `targetSdk = 35`), supporting `arm64-v8a`, `armeabi-v7a`, and `x86_64` CPUs.
 
-1. Open the **[v1.0.0 Release Page](https://github.com/Mr-Faisal-0/Linguaflow/releases/tag/v1.0.0)** on your Android device.
-2. Download `linguaflow-android-debug-unsigned-release.apk` (70.56 MiB).
+1. Open the **[v1.0.1 Release Page](https://github.com/Mr-Faisal-0/Linguaflow/releases/tag/v1.0.1)** on your Android device.
+2. Download `linguaflow-android-debug-unsigned-release.apk`.
    * *(Optional verification)* Download `SHA256SUMS.txt` from the same release page to verify the APK checksum before installing.
 3. Tap the downloaded `.apk` file. If Android prompts that your browser/file manager is not allowed to install unknown apps, tap **Settings -> Allow from this source**, return, and tap **Install**.
-   * *Note:* The v1.0.0 release APK is debug-signed (`com.linguaflow.app.debug`), so Play Protect / Android may show a standard sideloading confirmation prompt.
+   * *Note:* The v1.0.1 release APK is debug-signed (`com.linguaflow.app.debug`), so Play Protect / Android may show a standard sideloading confirmation prompt.
 4. **Permissions model:** LINGUAFLOW requests permissions strictly when you invoke the corresponding feature:
    * Media selection uses Android's native document picker (**Storage Access Framework**).
    * **Microphone** (`RECORD_AUDIO`) is requested only when you tap **Start Mic** in **Live Translate**.
@@ -63,7 +63,7 @@ AI weights are never embedded in the app install—you download only the models 
    * **Whisper Base Quantized ONNX (`whisper-base`, Apache-2.0 / MIT, ~76.9 MB, ~580 MB RAM):** Recommended daily default for movies, lectures, and podcasts.
    * **Whisper Small Quantized ONNX (`whisper-small`, MIT, ~249 MB, ~1.45 GB RAM):** Highest accuracy for noisy dialogue, accents, Hindi, Japanese, Arabic, and German (best on 8 GB+ RAM desktops/devices or WebGPU).
    * **whisper.cpp GGML Base / Small Q5_1 (`whisper-cpp-base-q5_1` ~59.7 MB, `whisper-cpp-small-q5_1` ~190 MB, MIT, Android C++ target):** Compact GGML weight packages validated by the native C++ JNI bridge.
-   * **Important Android Tip:** On Android v1.0.0, active neural transcription in `OnDeviceInferenceEngine` executes **ONNX** models (`encoder_model_quantized.onnx` + `decoder_model_merged_quantized.onnx`). Always download **`Whisper Tiny (Quantized ONNX)`**, **`Whisper Base (Quantized ONNX)`**, or **`Whisper Small (Quantized ONNX)`** in the Android **Models** tab so the router executes an installed ONNX ASR session cleanly.
+   * **Android ASR Routing:** `TranslationRouter` automatically prioritizes immediately runnable **ONNX Whisper** models (`Whisper Base`, `Whisper Tiny`, `Whisper Small`) ahead of `whisper-cpp-*` GGML weights so Android Studio downloads runnable on-device ONNX Runtime models automatically.
 
 3. **Translation Models (NMT — Translating Transcripts)**
    * **OPUS-MT Dedicated Bilingual Models (`CC-BY-4.0`, ~106–113 MB each, ~360–380 MB RAM):** Fast, dedicated Marian models for direct pairs:

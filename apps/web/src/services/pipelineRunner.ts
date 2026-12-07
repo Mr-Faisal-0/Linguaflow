@@ -78,6 +78,29 @@ function getModelLangArgs(
   return {};
 }
 
+function inferProbableSourceLangFromText(sampleText: string, targetLanguage: string): string {
+  if (/[\u0900-\u097F]/.test(sampleText)) return 'hi';
+  if (/[\u0980-\u09FF]/.test(sampleText)) return 'bn';
+  if (/[\u0B80-\u0BFF]/.test(sampleText)) return 'ta';
+  if (/[\u0C00-\u0C7F]/.test(sampleText)) return 'te';
+  if (/[\u0A80-\u0AFF]/.test(sampleText)) return 'gu';
+  if (/[\u0C80-\u0CFF]/.test(sampleText)) return 'kn';
+  if (/[\u0D00-\u0D7F]/.test(sampleText)) return 'ml';
+  if (/[\u0A00-\u0A7F]/.test(sampleText)) return 'pa';
+  if (/[\u0600-\u06FF]/.test(sampleText)) return 'ar';
+  if (/[\u0590-\u05FF]/.test(sampleText)) return 'he';
+  if (/[\u3040-\u30FF]/.test(sampleText)) return 'ja';
+  if (/[\uAC00-\uD7AF]/.test(sampleText)) return 'ko';
+  if (/[\u4E00-\u9FFF]/.test(sampleText)) return 'zh';
+  if (/[\u0400-\u04FF]/.test(sampleText)) return 'ru';
+  if (/[\u0370-\u03FF]/.test(sampleText)) return 'el';
+  if (/[\u0E00-\u0E7F]/.test(sampleText)) return 'th';
+  if (/[äöüßÄÖÜ]/.test(sampleText)) return 'de';
+  if (/[éèêëàâçùûîïœ]/i.test(sampleText)) return 'fr';
+  if (/[ñ¿¡áíóúü]/i.test(sampleText)) return 'es';
+  return targetLanguage.toLowerCase() === 'en' ? 'de' : 'en';
+}
+
 async function translateTextsWithCacheAndGlossary(params: {
   texts: string[];
   sourceLang: string;
@@ -410,9 +433,11 @@ export async function runMediaTranslationPipeline(params: {
       });
 
       if (dedupedSegments.length > 0) {
+        const sampleTranscript = dedupedSegments.map((s) => s.text).join(' ');
         const resolvedSourceLang =
           currentJob.config.sourceLanguage === 'auto'
-            ? currentJob.detectedSourceLanguage ?? 'de'
+            ? currentJob.detectedSourceLanguage ??
+              inferProbableSourceLangFromText(sampleTranscript, currentJob.config.targetLanguage)
             : currentJob.config.sourceLanguage;
 
         let translatedTexts: string[] = dedupedSegments.map((s) => s.text);

@@ -345,8 +345,7 @@ fun LiveTranslateScreen(vm: MainViewModel) {
         contract = ActivityResultContracts.StartActivityForResult()
     ) { res ->
         if (res.resultCode == Activity.RESULT_OK && res.data != null) {
-            val proj = mediaProjMgr.getMediaProjection(res.resultCode, res.data!!)
-            vm.startLivePlaybackCapture(proj, sourceLang, targetLang)
+            vm.startLivePlaybackCapture(res.resultCode, res.data!!, sourceLang, targetLang)
         }
     }
 
@@ -487,7 +486,7 @@ fun SubtitleEditorScreen(vm: MainViewModel) {
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         StatusPill(
-                            String.format("%.1f CPS", diag.charsPerSecond),
+                            String.format(java.util.Locale.US, "%.1f CPS", diag.charsPerSecond),
                             if (diag.warnings.isNotEmpty()) AmberWarn else SageSuccess
                         )
                     }

@@ -6,6 +6,7 @@ import ai.onnxruntime.OrtSession
 import ai.onnxruntime.TensorInfo
 import android.content.Context
 import android.os.Build
+import com.linguaflow.app.domain.LanguageInfo
 import com.linguaflow.app.domain.ModelCatalogEntry
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
@@ -146,6 +147,14 @@ class OnDeviceInferenceEngine(private val context: Context) {
             )
         }
 
+        if (!asrModel.runtimes.contains("android_onnx")) {
+            return Result.failure(
+                IllegalStateException(
+                    "Model ${asrModel.name} requires native whisper.cpp C++ weights; active on-device inference runs ONNX Whisper models (Whisper Base / Tiny / Small)."
+                )
+            )
+        }
+
         if (asrModel.runtimes.contains("android_cpp")) {
             val binName = asrModel.files.firstOrNull()?.relativePath?.replace('/', '_') ?: ""
             val binFile = File(modelDir(asrModel.id), binName)
@@ -222,11 +231,19 @@ class OnDeviceInferenceEngine(private val context: Context) {
     }
 
     /**
-     * Executes on-device Marian / OPUS-MT ONNX encoder + decoder translation.
+     * Executes on-device Marian / OPUS-MT, M2M-100, or NLLB-200 ONNX encoder + decoder translation.
      */
     fun translateWithMarianOnnx(
         model: ModelCatalogEntry,
         sourceText: String
+    ): String = translateWithOnnxSeq2Seq(model, sourceText)
+
+    fun translateWithOnnxSeq2Seq(
+        model: ModelCatalogEntry,
+        sourceText: String,
+        sourceLang: String? = null,
+        targetLang: String? = null,
+        languages: List<LanguageInfo> = emptyList()
     ): String {
         if (sourceText.isBlank()) return ""
         val dir = modelDir(model.id)
@@ -236,16 +253,34 @@ class OnDeviceInferenceEngine(private val context: Context) {
         val cfgFile = File(dir, "config.json")
 
         if (!encFile.exists() || !decFile.exists() || !tokFile.exists()) {
-            throw IllegalStateException("Missing Marian ONNX artifacts in ${dir.name}")
+            throw IllegalStateException("Missing seq2seq ONNX artifacts in ${dir.name}")
         }
 
         val idToToken = loadTokenIdMap(tokFile)
         val tokenToId = idToToken.entries.associate { (k, v) -> v to k }
         val cfgObj = if (cfgFile.exists()) json.parseToJsonElement(cfgFile.readText()).jsonObject else null
-        val eosId = cfgObj?.get("eos_token_id")?.jsonPrimitive?.intOrNull ?: 0
+        val eosId = cfgObj?.get("eos_token_id")?.jsonPrimitive?.intOrNull ?: 2
         val startId = cfgObj?.get("decoder_start_token_id")?.jsonPrimitive?.intOrNull ?: 58100
 
-        val inputIds = encodeSentencePieceGreedy(sourceText, tokenToId, eosId)
+        val (srcLangTokenId, tgtLangTokenId) = resolveSeq2SeqLanguageTokens(
+            modelId = model.id,
+            sourceLang = sourceLang,
+            targetLang = targetLang,
+            languages = languages,
+            tokenToId = tokenToId
+        )
+
+        val textIds = encodeSentencePieceGreedy(sourceText, tokenToId, eosId)
+        val inputIds = if (srcLangTokenId != null) {
+            longArrayOf(srcLangTokenId.toLong()) + textIds
+        } else {
+            textIds
+        }
+        val promptIds = if (tgtLangTokenId != null) {
+            listOf(startId, tgtLangTokenId)
+        } else {
+            listOf(startId)
+        }
         val attnMask = LongArray(inputIds.size) { 1L }
 
         val ortEnv = ensureOrtEnvironment()
@@ -264,18 +299,44 @@ class OnDeviceInferenceEngine(private val context: Context) {
                         ortEnv = ortEnv,
                         decSession = decSession,
                         encoderHidden = hiddenTensor,
-                        promptIds = listOf(startId),
+                        promptIds = promptIds,
                         eosId = eosId,
                         maxSteps = 96,
                         encoderAttentionMask = maskTensor
                     )
-                    val outTokens = generated.drop(1).filter { it != eosId && it != startId }
+                    val outTokens = generated.drop(promptIds.size)
+                        .filter { it != eosId && it != startId && it != tgtLangTokenId }
                     return outTokens.mapNotNull { idToToken[it] }
                         .joinToString("")
                         .replace("▁", " ")
                         .trim()
                 }
             }
+        }
+    }
+
+    private fun resolveSeq2SeqLanguageTokens(
+        modelId: String,
+        sourceLang: String?,
+        targetLang: String?,
+        languages: List<LanguageInfo>,
+        tokenToId: Map<String, Int>
+    ): Pair<Int?, Int?> {
+        if (sourceLang.isNullOrBlank() || targetLang.isNullOrBlank()) return Pair(null, null)
+        val srcInfo = languages.find { it.code == sourceLang }
+        val tgtInfo = languages.find { it.code == targetLang }
+        return when {
+            modelId.startsWith("m2m100") -> {
+                val srcTok = "__${srcInfo?.m2mCode ?: sourceLang}__"
+                val tgtTok = "__${tgtInfo?.m2mCode ?: targetLang}__"
+                Pair(tokenToId[srcTok], tokenToId[tgtTok])
+            }
+            modelId.startsWith("nllb") -> {
+                val srcTok = srcInfo?.nllbCode
+                val tgtTok = tgtInfo?.nllbCode
+                Pair(srcTok?.let { tokenToId[it] }, tgtTok?.let { tokenToId[it] })
+            }
+            else -> Pair(null, null)
         }
     }
 

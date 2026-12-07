@@ -86,23 +86,23 @@ export const HelpPage: React.FC = () => {
             <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-3.5 space-y-2">
               <div className="font-semibold text-[var(--text-primary)] flex items-center gap-1.5">
                 <Smartphone className="h-4 w-4 text-[var(--success)]" />
-                Android App (APK v1.0.0 · Android 8.0+)
+                Android App (APK v1.0.1 · Android 8.0+)
               </div>
               <ol className="list-decimal list-inside space-y-1.5">
                 <li>
                   Download <code>linguaflow-android-debug-unsigned-release.apk</code> from{' '}
                   <a
-                    href="https://github.com/Mr-Faisal-0/Linguaflow/releases/tag/v1.0.0"
+                    href="https://github.com/Mr-Faisal-0/Linguaflow/releases/tag/v1.0.1"
                     target="_blank"
                     rel="noreferrer"
                     className="text-[var(--accent)] hover:underline inline-flex items-center gap-0.5"
                   >
-                    GitHub Releases v1.0.0 <ExternalLink className="h-3 w-3" />
+                    GitHub Releases v1.0.1 <ExternalLink className="h-3 w-3" />
                   </a>
                   .
                 </li>
                 <li>
-                  Tap the APK and allow <em>Install unknown apps</em> if prompted (v1.0.0 is debug-signed{' '}
+                  Tap the APK and allow <em>Install unknown apps</em> if prompted (v1.0.1 is debug-signed{' '}
                   <code>com.linguaflow.app.debug</code>).
                 </li>
                 <li>
@@ -533,7 +533,7 @@ export const HelpPage: React.FC = () => {
               Open Studio
             </Button>
             <a
-              href="https://github.com/Mr-Faisal-0/Linguaflow/releases/tag/v1.0.0"
+              href="https://github.com/Mr-Faisal-0/Linguaflow/releases/tag/v1.0.1"
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-hover)]"

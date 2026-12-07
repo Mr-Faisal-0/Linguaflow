@@ -86,9 +86,9 @@ fun LanguageSelector(
     label: String,
     selectedCode: String,
     languages: List<LanguageInfo>,
-    includeAuto: Boolean = false,
     onSelected: (String) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    includeAuto: Boolean = false
 ) {
     var expanded by remember { mutableStateOf(false) }
     val selectedLabel = if (selectedCode == "auto") {

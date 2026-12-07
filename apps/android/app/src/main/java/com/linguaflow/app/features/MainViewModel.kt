@@ -1,7 +1,8 @@
 package com.linguaflow.app.features
 
 import android.app.Application
-import android.media.projection.MediaProjection
+import android.content.Context
+import android.content.Intent
 import android.net.Uri
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -57,12 +58,14 @@ import java.util.UUID
 
 class MainViewModel(application: Application) : AndroidViewModel(application) {
 
-    private val context = application.applicationContext
-    private val db = AppDatabase.getInstance(context)
-    private val prefsRepo = PreferencesRepository(context)
-    private val registry = RegistryRepository(context)
-    private val downloader = ModelDownloader(context)
-    private val inferenceEngine = OnDeviceInferenceEngine(context)
+    private val appContext: Context
+        get() = getApplication<Application>().applicationContext
+
+    private val db = AppDatabase.getInstance(application)
+    private val prefsRepo = PreferencesRepository(application)
+    private val registry = RegistryRepository(application)
+    private val downloader = ModelDownloader(application)
+    private val inferenceEngine = OnDeviceInferenceEngine(application)
     private val liveAudioManager = LiveAudioCaptureManager()
 
     val catalog: List<ModelCatalogEntry> = registry.catalog
@@ -167,7 +170,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val _selectedMediaMeta = MutableStateFlow<MediaMetadataInfo?>(null)
     val selectedMediaMeta: StateFlow<MediaMetadataInfo?> = _selectedMediaMeta.asStateFlow()
 
-    private val _hardware = MutableStateFlow(HardwareInspector.inspect(context))
+    private val _hardware = MutableStateFlow(HardwareInspector.inspect(application))
     val hardware: StateFlow<HardwareSnapshot> = _hardware.asStateFlow()
 
     private val _statusBanner = MutableStateFlow<String?>(null)
@@ -194,7 +197,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private var activeProcessingCoroutine: Job? = null
 
     fun refreshHardware() {
-        _hardware.value = HardwareInspector.inspect(context)
+        _hardware.value = HardwareInspector.inspect(appContext)
     }
 
     fun selectJob(jobId: String) {
@@ -208,12 +211,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun onMediaPicked(uri: Uri) {
         viewModelScope.launch(Dispatchers.IO) {
             runCatching {
-                context.contentResolver.takePersistableUriPermission(
+                appContext.contentResolver.takePersistableUriPermission(
                     uri,
-                    android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION
+                    Intent.FLAG_GRANT_READ_URI_PERMISSION
                 )
             }
-            val meta = runCatching { MediaAudioExtractor.inspectUri(context, uri) }.getOrNull()
+            val meta = runCatching { MediaAudioExtractor.inspectUri(appContext, uri) }.getOrNull()
             _selectedMediaUri.value = uri
             _selectedMediaMeta.value = meta
             if (meta != null) {
@@ -276,10 +279,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             )
             db.jobDao().upsert(baseEntity)
             TranslationForegroundService.updateStatus(
-                context,
+                appContext,
                 "Translating ${meta.fileName}",
                 "Extracting 16 kHz audio stream",
-                10
+                10,
+                mode = TranslationForegroundService.CaptureMode.DATA_SYNC
             )
 
             try {
@@ -290,7 +294,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 }
                 val accel = readyRes.getOrThrow()
 
-                val extracted = MediaAudioExtractor.extract16kMonoPcm(context, uri) { frac ->
+                val extracted = MediaAudioExtractor.extract16kMonoPcm(appContext, uri) { frac ->
                     viewModelScope.launch(Dispatchers.IO) {
                         db.jobDao().upsert(
                             baseEntity.copy(
@@ -340,10 +344,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 for ((idx, chunk) in speechChunks.withIndex()) {
                     val pct = 30 + (((idx + 1).toDouble() / total.coerceAtLeast(1)) * 66).toInt()
                     TranslationForegroundService.updateStatus(
-                        context,
+                        appContext,
                         "Translating ${meta.fileName}",
                         "Chunk ${idx + 1}/$total via ${route.asrModel.name}",
-                        pct
+                        pct,
+                        mode = TranslationForegroundService.CaptureMode.DATA_SYNC
                     )
 
                     val transcript = inferenceEngine.transcribeWithWhisperOnnx(
@@ -354,9 +359,14 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     )
 
                     if (transcript.isNotBlank()) {
+                        val effectiveSourceLang = if (sourceLanguage == "auto") {
+                            TranslationRouter.inferProbableSourceLanguage(transcript, targetLanguage)
+                        } else {
+                            sourceLanguage
+                        }
                         var translated = transcript
                         if (route.requiresTranslation && !route.useWhisperDirectToEnglish && route.translationModel != null) {
-                            val tmKey = "$sourceLanguage:$targetLanguage:${route.translationModel.id}:${transcript.lowercase()}"
+                            val tmKey = "$effectiveSourceLang:$targetLanguage:${route.translationModel.id}:${transcript.lowercase()}"
                             val cached = db.translationMemoryDao().getByKey(tmKey)
                             translated = if (cached != null) {
                                 db.translationMemoryDao().upsert(
@@ -364,14 +374,20 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                                 )
                                 cached.translatedText
                             } else {
-                                val out = inferenceEngine.translateWithMarianOnnx(route.translationModel, transcript)
+                                val out = inferenceEngine.translateWithOnnxSeq2Seq(
+                                    model = route.translationModel,
+                                    sourceText = transcript,
+                                    sourceLang = effectiveSourceLang,
+                                    targetLang = targetLanguage,
+                                    languages = languages
+                                )
                                 val refined = if (prefs.enablePunctuationRefinement) {
                                     GlossaryProcessor.refinePunctuation(out, transcript, targetLanguage)
                                 } else out
                                 db.translationMemoryDao().upsert(
                                     TranslationMemoryEntity(
                                         key = tmKey,
-                                        sourceLang = sourceLanguage,
+                                        sourceLang = effectiveSourceLang,
                                         targetLang = targetLanguage,
                                         sourceText = transcript,
                                         translatedText = refined,
@@ -470,26 +486,45 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 )
                 _statusBanner.value = t.message ?: "Processing error"
             } finally {
-                TranslationForegroundService.stop(context)
+                TranslationForegroundService.stop(appContext)
             }
         }
     }
 
     fun cancelActiveJob() {
         activeProcessingCoroutine?.cancel()
-        TranslationForegroundService.stop(context)
+        TranslationForegroundService.stop(appContext)
     }
 
     fun startLiveMicTranslation(sourceLang: String, targetLang: String) {
-        startLiveCaptureInternal(null, sourceLang, targetLang)
+        startLiveCaptureInternal(
+            isPlaybackCapture = false,
+            resultCode = null,
+            projectionData = null,
+            sourceLang = sourceLang,
+            targetLang = targetLang
+        )
     }
 
-    fun startLivePlaybackCapture(projection: MediaProjection, sourceLang: String, targetLang: String) {
-        startLiveCaptureInternal(projection, sourceLang, targetLang)
+    fun startLivePlaybackCapture(
+        resultCode: Int,
+        projectionData: Intent,
+        sourceLang: String,
+        targetLang: String
+    ) {
+        startLiveCaptureInternal(
+            isPlaybackCapture = true,
+            resultCode = resultCode,
+            projectionData = projectionData,
+            sourceLang = sourceLang,
+            targetLang = targetLang
+        )
     }
 
     private fun startLiveCaptureInternal(
-        projection: MediaProjection?,
+        isPlaybackCapture: Boolean,
+        resultCode: Int?,
+        projectionData: Intent?,
         sourceLang: String,
         targetLang: String
     ) {
@@ -521,15 +556,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         _liveRunning.value = true
         _livePaused.value = false
         val sessionStart = System.currentTimeMillis()
-        _liveStatusText.value = "Listening via ${route.asrModel.name}..."
-
-        TranslationForegroundService.updateStatus(
-            context,
-            "LINGUAFLOW Live Translate",
-            "Listening on device (${route.asrModel.name})",
-            0,
-            isMic = true
-        )
+        _liveStatusText.value = if (isPlaybackCapture) {
+            "Capturing playback audio via ${route.asrModel.name}..."
+        } else {
+            "Listening via ${route.asrModel.name}..."
+        }
 
         val onWindow: (FloatArray) -> Unit = { pcm ->
             viewModelScope.launch(Dispatchers.IO) {
@@ -541,12 +572,23 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                         route.useWhisperDirectToEnglish
                     )
                     if (spoken.isNotBlank()) {
+                        val effectiveSourceLang = if (sourceLang == "auto") {
+                            TranslationRouter.inferProbableSourceLanguage(spoken, targetLang)
+                        } else {
+                            sourceLang
+                        }
                         var translated = spoken
                         if (route.requiresTranslation && !route.useWhisperDirectToEnglish && route.translationModel != null) {
-                            translated = inferenceEngine.translateWithMarianOnnx(route.translationModel, spoken)
+                            translated = inferenceEngine.translateWithOnnxSeq2Seq(
+                                model = route.translationModel,
+                                sourceText = spoken,
+                                sourceLang = effectiveSourceLang,
+                                targetLang = targetLang,
+                                languages = languages
+                            )
                         }
                         if (prefs.enableGlossary) {
-                            translated = GlossaryProcessor.applyGlossary(translated, glossary.value, sourceLang, targetLang)
+                            translated = GlossaryProcessor.applyGlossary(translated, glossary.value, effectiveSourceLang, targetLang)
                         }
                         val elapsed = (System.currentTimeMillis() - sessionStart).coerceAtLeast(1000L)
                         val nextIdx = _liveCues.value.size + 1
@@ -557,7 +599,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                             endMs = elapsed,
                             sourceText = if (route.useWhisperDirectToEnglish) "" else spoken,
                             translatedText = translated,
-                            sourceLang = sourceLang,
+                            sourceLang = effectiveSourceLang,
                             targetLang = targetLang
                         )
                         _liveCues.value = _liveCues.value + cue
@@ -566,18 +608,40 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             }
         }
 
-        if (projection != null) {
-            liveAudioManager.startPermittedPlaybackCapture(
-                projection,
-                viewModelScope,
-                onLevel = { _liveLevel.value = it },
-                onWindowReady = onWindow,
-                onError = {
-                    _liveStatusText.value = it
+        if (isPlaybackCapture && resultCode != null && projectionData != null) {
+            // Start foreground service with MEDIA_PROJECTION type BEFORE calling getMediaProjection (Android 14+ requirement)
+            TranslationForegroundService.requestPlaybackProjection(
+                context = appContext,
+                title = "LINGUAFLOW Live Playback",
+                detail = "Translating playback audio (${route.asrModel.name})",
+                resultCode = resultCode,
+                resultData = projectionData,
+                onReady = { projection ->
+                    liveAudioManager.startPermittedPlaybackCapture(
+                        projection,
+                        viewModelScope,
+                        onLevel = { _liveLevel.value = it },
+                        onWindowReady = onWindow,
+                        onError = {
+                            _liveStatusText.value = it
+                            stopLiveTranslation()
+                        }
+                    )
+                },
+                onError = { err ->
+                    _liveStatusText.value = err
                     stopLiveTranslation()
                 }
             )
         } else {
+            TranslationForegroundService.updateStatus(
+                context = appContext,
+                title = "LINGUAFLOW Live Translate",
+                detail = "Listening on device (${route.asrModel.name})",
+                progress = 0,
+                isMic = true,
+                mode = TranslationForegroundService.CaptureMode.MICROPHONE
+            )
             liveAudioManager.startMicrophoneCapture(
                 viewModelScope,
                 onLevel = { _liveLevel.value = it },
@@ -603,7 +667,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         _livePaused.value = false
         _liveLevel.value = 0f
         _liveStatusText.value = "Stopped"
-        TranslationForegroundService.stop(context)
+        TranslationForegroundService.stop(appContext)
     }
 
     fun saveLiveSessionToHistory(sourceLang: String, targetLang: String) {
@@ -672,7 +736,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             .setInputData(workDataOf(ModelDownloadWorker.KEY_MODEL_ID to model.id))
             .build()
 
-        val wm = WorkManager.getInstance(context)
+        val wm = WorkManager.getInstance(appContext)
         wm.enqueueUniqueWork("download_${model.id}", ExistingWorkPolicy.REPLACE, req)
 
         viewModelScope.launch {
@@ -690,7 +754,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun cancelModelDownload(modelId: String) {
-        WorkManager.getInstance(context).cancelUniqueWork("download_$modelId")
+        WorkManager.getInstance(appContext).cancelUniqueWork("download_$modelId")
         _downloadProgressMap.value = _downloadProgressMap.value - modelId
     }
 
@@ -753,14 +817,14 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val cues = activeJob.value?.cues ?: return
         val content = SubtitleCodec.serialize(cues, format, dualMode)
         viewModelScope.launch(Dispatchers.IO) {
-            context.contentResolver.openOutputStream(uri)?.bufferedWriter()?.use { it.write(content) }
+            appContext.contentResolver.openOutputStream(uri)?.bufferedWriter()?.use { it.write(content) }
             _statusBanner.value = "Exported ${format.name} subtitles (${cues.size} cues)."
         }
     }
 
     fun importSubtitlesFromUri(uri: Uri) {
         viewModelScope.launch(Dispatchers.IO) {
-            val raw = context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() } ?: return@launch
+            val raw = appContext.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() } ?: return@launch
             val cues = if (raw.trimStart().startsWith("WEBVTT")) {
                 SubtitleCodec.parseVtt(raw)
             } else {

@@ -154,13 +154,18 @@ object TranslationRouter {
                 isLicensePermitted(it, allowNonCommercial)
         }
         val preferredIds = when (profile) {
-            QualityProfile.FAST -> listOf("whisper-tiny", "whisper-cpp-base-q5_1")
-            QualityProfile.BALANCED -> listOf("whisper-cpp-base-q5_1", "whisper-base")
-            QualityProfile.MAX_QUALITY -> listOf("whisper-cpp-small-q5_1", "whisper-small", "whisper-base")
+            QualityProfile.FAST -> listOf("whisper-tiny", "whisper-base", "whisper-small", "whisper-cpp-base-q5_1")
+            QualityProfile.BALANCED -> listOf("whisper-base", "whisper-tiny", "whisper-small", "whisper-cpp-base-q5_1")
+            QualityProfile.MAX_QUALITY -> listOf("whisper-small", "whisper-base", "whisper-tiny", "whisper-cpp-small-q5_1", "whisper-cpp-base-q5_1")
         }
         val orderedAsr = preferredIds.mapNotNull { id -> asrCandidates.find { it.id == id } } +
             asrCandidates.filter { it.id !in preferredIds }
-        val asrModel = orderedAsr.firstOrNull { it.id in installedIds } ?: orderedAsr.firstOrNull()
+        // Prioritize ONNX Whisper models ahead of whisper.cpp GGML weights while libwhisper.so is optional.
+        val onnxAsr = orderedAsr.filter { it.runtimes.contains("android_onnx") }
+        val asrModel = onnxAsr.firstOrNull { it.id in installedIds }
+            ?: onnxAsr.firstOrNull()
+            ?: orderedAsr.firstOrNull { it.id in installedIds }
+            ?: orderedAsr.firstOrNull()
 
         if (asrModel == null) {
             return AndroidRoutePlan(
@@ -248,5 +253,34 @@ object TranslationRouter {
             blockedReason = blocked,
             explanation = compat.reason
         )
+    }
+
+    fun inferProbableSourceLanguage(sampleText: String, targetLanguage: String): String {
+        for (ch in sampleText) {
+            val block = Character.UnicodeBlock.of(ch)
+            when (block) {
+                Character.UnicodeBlock.DEVANAGARI -> return "hi"
+                Character.UnicodeBlock.BENGALI -> return "bn"
+                Character.UnicodeBlock.TAMIL -> return "ta"
+                Character.UnicodeBlock.TELUGU -> return "te"
+                Character.UnicodeBlock.GUJARATI -> return "gu"
+                Character.UnicodeBlock.KANNADA -> return "kn"
+                Character.UnicodeBlock.MALAYALAM -> return "ml"
+                Character.UnicodeBlock.GURMUKHI -> return "pa"
+                Character.UnicodeBlock.ARABIC -> return "ar"
+                Character.UnicodeBlock.HEBREW -> return "he"
+                Character.UnicodeBlock.HIRAGANA, Character.UnicodeBlock.KATAKANA -> return "ja"
+                Character.UnicodeBlock.HANGUL_SYLLABLES, Character.UnicodeBlock.HANGUL_JAMO -> return "ko"
+                Character.UnicodeBlock.CJK_UNIFIED_IDEOGRAPHS -> return "zh"
+                Character.UnicodeBlock.CYRILLIC -> return "ru"
+                Character.UnicodeBlock.GREEK -> return "el"
+                Character.UnicodeBlock.THAI -> return "th"
+            }
+        }
+        val lower = sampleText.lowercase()
+        if (lower.any { it in "äöüß" }) return "de"
+        if (lower.any { it in "éèêëàâçùûîïœ" }) return "fr"
+        if (lower.any { it in "ñ¿¡áíóúü" }) return "es"
+        return if (targetLanguage.equals("en", ignoreCase = true)) "de" else "en"
     }
 }

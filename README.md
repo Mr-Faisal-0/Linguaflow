@@ -5,7 +5,7 @@
 LINGUAFLOW is an open-source, privacy-first, local AI media translation and multilingual accessibility studio for **Web** and **Android**. Import movies, lectures, podcasts, or live audio; transcribe speech, translate into your preferred language, edit synchronized dual-language subtitles, and export SRT, WebVTT, or ASS/SSA tracks—without mandatory cloud APIs, user accounts, or media uploads.
 
 - **Web Studio (GitHub Pages):** https://mr-faisal-0.github.io/Linguaflow/
-- **Android APK Releases (v1.0.0):** https://github.com/Mr-Faisal-0/Linguaflow/releases/tag/v1.0.0
+- **Android APK Releases (v1.0.1):** https://github.com/Mr-Faisal-0/Linguaflow/releases/tag/v1.0.1
 - **Complete Step-by-Step User Manual (Web & Android):** [docs/USER_MANUAL.md](docs/USER_MANUAL.md)
 
 ---
@@ -21,7 +21,7 @@ LINGUAFLOW is an open-source, privacy-first, local AI media translation and mult
 4. *(Optional)* Use **Live Translate** for real-time microphone or desktop tab-audio captions, **Subtitle Editor** (`SRT` / `Dual VTT` / `Dual ASS` export & CPS checks), **Glossary & TM** for custom terminology, and **Privacy Center -> Strict Offline Mode** for air-gapped execution.
 
 ### Option B: Use on Android (`Android 8.0+`, API 26+)
-1. Download **`linguaflow-android-debug-unsigned-release.apk`** from **[Releases v1.0.0](https://github.com/Mr-Faisal-0/Linguaflow/releases/tag/v1.0.0)** and install it *(enable "Install unknown apps" when prompted)*.
+1. Download **`linguaflow-android-debug-unsigned-release.apk`** from **[Releases v1.0.1](https://github.com/Mr-Faisal-0/Linguaflow/releases/tag/v1.0.1)** and install it *(enable "Install unknown apps" when prompted)*.
 2. Open the **`Models`** tab and download an ONNX Whisper model (**`Whisper Base (Quantized ONNX)`** or **`Whisper Tiny (Quantized ONNX)`**) plus your **`OPUS-MT`** or **`M2M-100 418M`** translation model.
 3. Open **`Studio`**, tap **Pick Media File**, choose **Source** & **Target** languages, and tap **Run Local Translation** to watch with Media3 ExoPlayer dual subtitles and **Export SRT**.
 4. Use **`Live`** for real-time Microphone or Android 10+ permitted **Playback Capture**, **`Editor`** for timing shifts & `.srt`/`.vtt` export, and the top-right **`☰` Menu** for Language Explorer, Glossary, Settings, Privacy Center, and Diagnostics.
