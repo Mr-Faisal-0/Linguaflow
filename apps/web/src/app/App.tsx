@@ -7,6 +7,7 @@ import {
   Film,
   Globe2,
   HardDriveDownload,
+  HelpCircle,
   History,
   LayoutDashboard,
   ListOrdered,
@@ -23,6 +24,7 @@ import { ToastViewport } from '@/components/ui/Primitives';
 import { DashboardPage } from '@/features/dashboard/DashboardPage';
 import { DiagnosticsPage } from '@/features/diagnostics/DiagnosticsPage';
 import { GlossaryPage } from '@/features/glossary/GlossaryPage';
+import { HelpPage } from '@/features/help/HelpPage';
 import { HistoryPage } from '@/features/history/HistoryPage';
 import { LanguageExplorerPage } from '@/features/languages/LanguageExplorerPage';
 import { LiveTranslatePage } from '@/features/live-audio/LiveTranslatePage';
@@ -65,6 +67,7 @@ const NAV_SECTIONS: NavSection[] = [
       { to: '/privacy', label: 'Privacy Center', icon: <ShieldCheck className="h-4 w-4" /> },
       { to: '/diagnostics', label: 'Diagnostics', icon: <Activity className="h-4 w-4" /> },
       { to: '/settings', label: 'Settings', icon: <Settings className="h-4 w-4" /> },
+      { to: '/help', label: 'Help & Manual', icon: <HelpCircle className="h-4 w-4" /> },
     ],
   },
 ];
@@ -253,6 +256,7 @@ const AppShell: React.FC = () => {
               <Route path="/privacy" element={<PrivacyPage />} />
               <Route path="/diagnostics" element={<DiagnosticsPage />} />
               <Route path="/settings" element={<SettingsPage />} />
+              <Route path="/help" element={<HelpPage />} />
             </Routes>
           </div>
         </main>
